@@ -1,0 +1,22 @@
+{
+  "name": "orbit",
+  "version": "1.0.0",
+  "description": "Local usage dashboard for Codex, Claude Code and Gemini CLI",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js",
+    "start": "electron .",
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^42.11.18",
+    "png-to-ico": "^3.0.2",
+    "resedit": "^3.1.1",
+    "sharp": "^0.35.6"
+  },
+  "productName": "Orbit"
+}

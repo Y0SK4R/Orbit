@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'"
+  />
+  <title>Orbit • Token activity</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <strong><img src="orbit.png" width="36" /> ORBIT</strong
+    ><span id="status">Reading local logs…</span
+    ><button id="refresh">Scan PC</button><button id="add">＋ Add usage</button
+    ><button id="edit">Edit profile</button>
+  </header>
+  <main>
+    <section>
+      <div class="sky"></div>
+      <div id="avatar">O</div>
+      <h1 id="name"></h1>
+      <span id="handle"></span>
+    </section>
+
+    <div class="source">
+      <strong>CODEX PROFILE</strong><span id="saved"></span
+      ><button id="disconnect" hidden>Disconnect</button
+      ><button id="update">Open profile</button>
+    </div>
+    <div id="cloudStats" class="strip"></div>
+    <p id="helpSync">
+      Optional · Connect your own ChatGPT workspace for profile stats. Local
+      usage works offline.
+    </p>
+    <div id="loading">Reading local activity…</div>
+    <div id="live" hidden>
+      <h2 class="local">
+        On this PC <button id="reset">All providers</button>
+      </h2>
+      <div id="cards"></div>
+      <div id="controls">
+        <label
+          >Codex
+          <select id="account"></select></label
+        ><select id="metric">
+          <option>All processed tokens</option>
+          <option>Exclude cache reads</option>
+          <option>Output only</option></select
+        ><label
+          ><input type="checkbox" id="manual" /> Include manual entries</label
+        >
+      </div>
+      <p id="coverage"></p>
+      <div id="stats" class="strip"></div>
+
+      <h2>
+        <span id="chartTitle">Token activity</span>
+        <select id="year"></select>
+        <div id="modes">
+          <button>Daily</button><button>Weekly</button
+          ><button>Cumulative</button>
+        </div>
+      </h2>
+      <div id="grid"></div>
+      <div id="months"></div>
+      <p id="hover"></p>
+      <h2>Model usage</h2>
+      <div id="models"></div>
+      <h2>Token breakdown</h2>
+      <div id="insights"></div>
+      <footer>
+        Processed totals include cache reads and writes. Local history only.
+        Account filter applies to Codex. Account 1 has the newest thread.
+        Streaks use dated token events and allow today to be unfinished. Task
+        durations come from Codex turn records. Close to tray • Right-click the
+        tray icon for startup and quit.
+      </footer>
+    </div>
+  </main>
+  <dialog id="profile">
+    <form method="dialog">
+      <h2>Edit profile</h2>
+      <input
+        required
+        id="person"
+        aria-label="Display name"
+        maxlength="50"
+      /><input
+        id="user"
+        placeholder="Optional handle"
+        aria-label="Handle"
+        maxlength="40"
+      /><button>Save</button
+      ><button type="button" class="cancel">Cancel</button>
+    </form>
+  </dialog>
+  <dialog id="entry">
+    <form method="dialog">
+      <h2>Add usage</h2>
+      <p>
+        Only add activity missing from local logs. Use API totals or paste a web
+        conversation for a rough estimate. Text stays on this device and is
+        discarded after counting.
+      </p>
+      <select id="provider">
+        <option>ChatGPT</option>
+        <option>Claude</option>
+        <option>Gemini</option>
+      </select>
+      <input type="date" required id="date" />
+      <select id="kind">
+        <option>API</option>
+        <option>Web</option>
+      </select>
+      <input
+        id="count"
+        type="number"
+        min="1"
+        max="999999999999"
+        placeholder="Reported total tokens"
+      />
+      <textarea
+        id="paste"
+        placeholder="Or paste text to estimate at ~4 characters per token"
+      ></textarea>
+      <button>Add</button><button class="cancel" type="button">Cancel</button>
+      <h2>Added records</h2>
+      <div id="history"></div>
+    </form>
+  </dialog>
+  <script src="profile.js"></script>
+  <script src="ui.js"></script>
+</html>
